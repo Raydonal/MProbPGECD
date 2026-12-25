@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidade · PPGECD/UFBA · 2027.1</title>
+<meta name="description" content="Probabilidade (PPGECD/UFBA), mestrado e doutorado, 2027.1: livro, slides, listas, exemplos em R e Python, cronograma e avaliação.">
+<meta name="theme-color" content="#10b981">
+<link rel="icon" href="pagina/icone.svg" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem("tema-mprob");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.setAttribute("data-tema",t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="pagina/estilo.css">
+</head>
+<body>
+<header class="barra">
+<div class="envoltorio">
+<a class="marca" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#065f46"/><stop offset=".55" stop-color="#10b981"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gm)"/><path d="M8 50 C 20 50, 22 14, 32 14 S 44 50, 56 50" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="14" r="4" fill="#fff"/></svg><span>Probabilidade 2027</span></a>
+<nav aria-label="Seções">
+<a href="#material">Material</a>
+<a href="#plano">Plano</a>
+<a href="#programa">Programa</a>
+<a href="#cronograma">Cronograma</a>
+<a href="#avaliacao">Avaliação</a>
+<a href="#bibliografia">Bibliografia</a>
+<a href="horizontes.html" class="aba-horizontes">Horizontes</a>
+</nav>
+<button class="botao-tema" type="button" aria-label="Alternar tema claro/escuro"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+</header>
+<section class="capa" id="inicio">
+<div class="pontilhado"></div>
+<div class="envoltorio">
+<div>
+<span class="selo"><b>2027.1</b> PPGECD000000001 · Mestrado · PGECD/UFBA</span>
+<h1><span class="brilho">Probabilidade</span></h1>
+<p class="resumo">Disciplina do mestrado em Estatística e Ciência de Dados: probabilidade com a linguagem da teoria da medida, demonstrações com estratégia e aplicações em ciência de dados e aprendizado de máquina. O curso cobre os Capítulos 0 a 11 do livro-texto, com slides, listas e exemplos em R e Python.</p>
+<div class="acoes">
+<a class="botao primario" href="#cronograma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Cronograma</a>
+<a class="botao secundario" href="#programa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Programa</a>
+<a class="botao secundario" href="exemplos/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Exemplos em R e Python</a>
+</div>
+</div>
+<figure class="galton" id="tabuleiro">
+<canvas id="galton" role="img" aria-label="Tabuleiro de Galton interativo: bolas caem por fileiras de pinos e o histograma se aproxima da curva normal."></canvas>
+<div class="controles">
+<label for="g-n">Fileiras <output id="g-n-v">12</output></label><input type="range" id="g-n" min="2" max="18" step="1" value="12">
+<label for="g-p">Desvio à direita, <i>p</i> <output id="g-p-v">0,50</output></label><input type="range" id="g-p" min="0.05" max="0.95" step="0.05" value="0.5">
+</div>
+<div class="botoes">
+<button type="button" id="g-play" aria-pressed="false">Pausar</button>
+<button type="button" id="g-mais">+100 bolas</button>
+<button type="button" id="g-zero">Recomeçar</button>
+</div>
+<figcaption><span id="g-modelo"></span><span><b id="galton-n">0</b> bolas</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="secao" id="material">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">O material</span>
+<h2>Quatro peças, uma só fonte</h2>
+<p class="lead">Cada número citado no livro sai de um script executado; slides, listas e exemplos são derivados do mesmo texto. O que você lê é o que o código produz.</p></div>
+<div class="grade-4">
+<a class="peca revela" href="#bibliografia"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Livro-texto</h3><p>Teoria com provas, exemplos resolvidos, estudos de caso e exercícios graduados de ⋆ a ⋆⋆⋆. Escrito para mestrado e doutorado: seções com † vão além do curso.</p><span class="seta">Na bibliografia →</span></a>
+<a class="peca revela" href="#programa"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></span><h3>Slides</h3><p>Um conjunto por capítulo, enxuto: estratégias de demonstração e problemas no estilo das provas, resolvidos passo a passo.</p><span class="seta">Ver por capítulo →</span></a>
+<a class="peca revela" href="#programa"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></span><h3>Listas</h3><p>Uma lista por capítulo e três listas de revisão, uma antes de cada prova, com questões teóricas e computacionais.</p><span class="seta">Ver por capítulo →</span></a>
+<a class="peca revela" href="exemplos/index.html"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3>Exemplos</h3><p>O código em R e em Python de cada figura e simulação do livro, com a saída obtida. Os mesmos números nas duas linguagens.</p><span class="seta">Abrir os exemplos →</span></a>
+</div>
+</div>
+</section>
+<section class="secao" id="plano">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">Plano de ensino</span>
+<h2>O curso em uma página</h2>
+<p class="lead">Estudar modelos de probabilidade de modo que o estudante seja capaz de formular, analisar e demonstrar, consolidando a capacidade de pensar conceitualmente.</p></div>
+<div class="plano">
+<dl class="ficha revela">
+<dt>Professor</dt><dd>Raydonal Ospina Martínez · <a href="mailto:raydonalmartinez@ufba.br">raydonalmartinez@ufba.br</a></dd>
+<dt>Programa</dt><dd>Mestrado em Estatística e Ciência de Dados (PGECD), UFBA</dd>
+<dt>Semestre</dt><dd>2027.1: de 15 de março a 15 de julho de 2027 <span class="provisorio">provisório</span></dd>
+<dt>Encontros</dt><dd>Terças e quintas · horário: a confirmar · local: a confirmar <span class="provisorio">provisório</span></dd>
+<dt>Conteúdo</dt><dd>Capítulos 0 a 11 do livro-texto, sem as seções e provas marcadas com †. A Parte V do livro (<a href="horizontes.html">Horizontes</a>) reúne tópicos que não serão ministrados formalmente.</dd>
+<dt>Pré-requisitos</dt><dd>Cálculo de várias variáveis e noções de análise real; o Apêndice A do livro reúne o que é usado.</dd>
+<dt>Atendimento</dt><dd>Com agendamento prévio. Traga anotações e perguntas já elaboradas: o tempo de todos é valioso.</dd>
+</dl>
+<aside class="caixa revela">
+<h3>Como estudar neste curso</h3>
+<ul>
+<li>Leia o capítulo <b>antes</b> da aula; a aula é para estratégias de prova e problemas.</li>
+<li>Faça a lista do capítulo na mesma semana; ela é o melhor indicador do que cai na prova.</li>
+<li>Rode os exemplos: mudar um parâmetro e ver o que acontece ensina mais que decorar.</li>
+<li>Antes de cada prova há uma lista de revisão e uma aula de problemas.</li>
+<li>Escreva demonstrações completas: hipótese usada, passo justificado, conclusão.</li>
+</ul>
+</aside>
+</div>
+</div>
+</section>
+<section class="secao" id="programa">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">Programa</span>
+<h2>Doze capítulos, do zero ao TCL</h2>
+<p class="lead">Da linguagem das demonstrações ao teorema central do limite, passando por espaços de probabilidade, variáveis aleatórias, esperança e convergência. Cada capítulo tem slides, lista e, quando há código, exemplos em R e Python.</p></div>
+<div class="parte"><div class="parte-titulo revela"><span class="num"></span><h3>Preliminares</h3><span class="traco"></span></div><div class="capitulos"><article class="cap revela"><span class="numero">00</span><span class="prova-tag">Cap. 0 · Prova 1</span><h4>Linguagem e técnicas de demonstração</h4><p>Lógica, conjuntos, enumerabilidade, limites e as técnicas de prova usadas no curso.</p><div class="links"><a class="pilula" href="Aulas2027/Aula00.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista00.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a></div></article></div></div>
+<div class="parte"><div class="parte-titulo revela"><span class="num">Parte I</span><h3>Fundamentos</h3><span class="traco"></span></div><div class="capitulos"><article class="cap revela"><span class="numero">01</span><span class="prova-tag">Cap. 1 · Prova 1</span><h4>Acaso, modelos e contagem</h4><p>Modelos equiprováveis, contagem e inclusão-exclusão, com aplicações a dados.</p><div class="links"><a class="pilula" href="Aulas2027/Aula01.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista01.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap01.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">02</span><span class="prova-tag">Cap. 2 · Prova 1</span><h4>Espaços de probabilidade</h4><p>σ-álgebras, axiomas de Kolmogorov, continuidade e lemas de Borel–Cantelli.</p><div class="links"><a class="pilula" href="Aulas2027/Aula02.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista02.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap02.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">03</span><span class="prova-tag">Cap. 3 · Prova 1</span><h4>Condicionamento e independência</h4><p>Bayes, independência de eventos e de σ-álgebras, urna de Pólya e ruína.</p><div class="links"><a class="pilula" href="Aulas2027/Aula03.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista03.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap03.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article></div></div>
+<div class="parte"><div class="parte-titulo revela"><span class="num">Parte II</span><h3>Variáveis aleatórias</h3><span class="traco"></span></div><div class="capitulos"><article class="cap revela"><span class="numero">04</span><span class="prova-tag">Cap. 4 · Prova 1</span><h4>Variáveis aleatórias e funções de distribuição</h4><p>Mensurabilidade, função de distribuição, quantis e transformada integral.</p><div class="links"><a class="pilula" href="Aulas2027/Aula04.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista04.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap04.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">05</span><span class="prova-tag">Cap. 5 · Prova 2</span><h4>Um atlas de modelos probabilísticos</h4><p>Os modelos discretos e contínuos, suas relações, extremos e amostragem em LLMs.</p><div class="links"><a class="pilula" href="Aulas2027/Aula05.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista05.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap05.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">06</span><span class="prova-tag">Cap. 6 · Prova 2</span><h4>Vetores aleatórios e transformações</h4><p>Distribuições conjuntas, jacobianos, normal multivariada e cópulas.</p><div class="links"><a class="pilula" href="Aulas2027/Aula06.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista06.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap06.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article></div></div>
+<div class="parte"><div class="parte-titulo revela"><span class="num">Parte III</span><h3>Esperança</h3><span class="traco"></span></div><div class="capitulos"><article class="cap revela"><span class="numero">07</span><span class="prova-tag">Cap. 7 · Prova 2</span><h4>Esperança: a integral de uma variável aleatória</h4><p>Integral de Lebesgue, convergência monótona e dominada, desigualdades.</p><div class="links"><a class="pilula" href="Aulas2027/Aula07.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista07.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap07.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">08</span><span class="prova-tag">Cap. 8 · Prova 2</span><h4>Funções geradoras e função característica</h4><p>Geradoras, Galton–Watson, função característica, inversão e Lévy.</p><div class="links"><a class="pilula" href="Aulas2027/Aula08.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista08.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap08.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">09</span><span class="prova-tag">Cap. 9 · Prova 2</span><h4>Esperança condicional</h4><p>Esperança condicional como projeção, previsão ótima e martingais.</p><div class="links"><a class="pilula" href="Aulas2027/Aula09.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista09.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap09.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article></div></div>
+<div class="parte"><div class="parte-titulo revela"><span class="num">Parte IV</span><h3>Teoremas limite</h3><span class="traco"></span></div><div class="capitulos"><article class="cap revela"><span class="numero">10</span><span class="prova-tag">Cap. 10 · Prova 3</span><h4>Convergência e leis dos grandes números</h4><p>Modos de convergência, leis fraca e forte e risco empírico.</p><div class="links"><a class="pilula" href="Aulas2027/Aula10.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista10.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap10.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article>
+<article class="cap revela"><span class="numero">11</span><span class="prova-tag">Cap. 11 · Prova 3</span><h4>O teorema central do limite</h4><p>Convergência em distribuição, TCL, Slutsky e método delta.</p><div class="links"><a class="pilula" href="Aulas2027/Aula11.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Slides</a><a class="pilula" href="Listas2027/Lista11.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Lista</a><a class="pilula" href="exemplos/cap11.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>R | Python</a></div></article></div></div>
+<a class="convite revela" href="horizontes.html"><span class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><b>Parte V · Horizontes</b><br>Processos estocásticos, grafos aleatórios, inferência causal e provas formais em Lean: tópicos para explorar além do curso.</span><span class="seta">Abrir →</span></a>
+<p class="apendices revela"><b>Listas de revisão:</b> <a class="pilula" href="Listas2027/Revisao1.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Revisão 1</a> <a class="pilula" href="Listas2027/Revisao2.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Revisão 2</a> <a class="pilula" href="Listas2027/Revisao3.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Revisão 3</a><br><b>Apêndices do livro:</b> A. Ferramentas de análise e teoria da medida · B. Formulário de distribuições. Os gabaritos não são publicados.</p>
+</div>
+</section>
+<section class="secao" id="cronograma">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">Cronograma 2027.1</span>
+<h2>Semana a semana <span class="provisorio">provisório</span></h2>
+<p class="lead">34 encontros de 16/03 a 15/07. A próxima aula aparece destacada; datas sujeitas ao calendário oficial da UFBA e a ajustes informados em sala.</p></div>
+<div class="legenda revela"><span><i style="background:var(--esm)"></i>Prova</span><span><i style="background:var(--menta)"></i>Revisão</span><span><i style="background:var(--papel-2);border:1px dashed var(--tinta-3)"></i>Feriado</span></div>
+<div class="cronograma"><div class="semana revela"><header><b>Semana 1</b><span>15/03 a 19/03</span></header><div class="sessao aula" data-data="2027-03-16"><span class="dia">16/03<small>ter</small></span><span class="oque"><span class="capn">Cap. 0</span><a href="Aulas2027/Aula00.pdf">Lógica, conjuntos e técnicas de demonstração</a></span></div><div class="sessao aula" data-data="2027-03-18"><span class="dia">18/03<small>qui</small></span><span class="oque"><span class="capn">Cap. 0</span><a href="Aulas2027/Aula00.pdf">Enumerabilidade, limites e séries</a></span></div></div>
+<div class="semana revela"><header><b>Semana 2</b><span>22/03 a 26/03</span></header><div class="sessao aula" data-data="2027-03-23"><span class="dia">23/03<small>ter</small></span><span class="oque"><span class="capn">Cap. 1</span><a href="Aulas2027/Aula01.pdf">Modelos equiprováveis e contagem</a></span></div><div class="sessao aula" data-data="2027-03-25"><span class="dia">25/03<small>qui</small></span><span class="oque"><span class="capn">Cap. 1</span><a href="Aulas2027/Aula01.pdf">Inclusão-exclusão e aplicações</a></span></div></div>
+<div class="semana revela"><header><b>Semana 3</b><span>29/03 a 02/04</span></header><div class="sessao aula" data-data="2027-03-30"><span class="dia">30/03<small>ter</small></span><span class="oque"><span class="capn">Cap. 2</span><a href="Aulas2027/Aula02.pdf">σ-álgebras e os axiomas de Kolmogorov</a></span></div><div class="sessao aula" data-data="2027-04-01"><span class="dia">01/04<small>qui</small></span><span class="oque"><span class="capn">Cap. 2</span><a href="Aulas2027/Aula02.pdf">Continuidade da probabilidade e Borel–Cantelli</a></span></div></div>
+<div class="semana revela"><header><b>Semana 4</b><span>05/04 a 09/04</span></header><div class="sessao aula" data-data="2027-04-06"><span class="dia">06/04<small>ter</small></span><span class="oque"><span class="capn">Cap. 3</span><a href="Aulas2027/Aula03.pdf">Probabilidade condicional e Bayes</a></span></div><div class="sessao aula" data-data="2027-04-08"><span class="dia">08/04<small>qui</small></span><span class="oque"><span class="capn">Cap. 3</span><a href="Aulas2027/Aula03.pdf">Independência, urna de Pólya e ruína do jogador</a></span></div></div>
+<div class="semana revela"><header><b>Semana 5</b><span>12/04 a 16/04</span></header><div class="sessao aula" data-data="2027-04-13"><span class="dia">13/04<small>ter</small></span><span class="oque"><span class="capn">Cap. 4</span><a href="Aulas2027/Aula04.pdf">Variáveis aleatórias e função de distribuição</a></span></div><div class="sessao aula" data-data="2027-04-15"><span class="dia">15/04<small>qui</small></span><span class="oque"><span class="capn">Cap. 4</span><a href="Aulas2027/Aula04.pdf">Quantis, transformada integral e aplicações</a></span></div></div>
+<div class="semana revela"><header><b>Semana 6</b><span>19/04 a 23/04</span></header><div class="sessao revisao" data-data="2027-04-20"><span class="dia">20/04<small>ter</small></span><span class="oque"><a href="Listas2027/Revisao1.pdf">Revisão 1: resolução de problemas (Caps. 0–4)</a></span></div><div class="sessao prova" data-data="2027-04-22"><span class="dia">22/04<small>qui</small></span><span class="oque">Prova 1 (Caps. 0–4)</span></div></div>
+<div class="semana revela"><header><b>Semana 7</b><span>26/04 a 30/04</span></header><div class="sessao aula" data-data="2027-04-27"><span class="dia">27/04<small>ter</small></span><span class="oque"><span class="capn">Cap. 5</span><a href="Aulas2027/Aula05.pdf">Modelos discretos e suas relações</a></span></div><div class="sessao aula" data-data="2027-04-29"><span class="dia">29/04<small>qui</small></span><span class="oque"><span class="capn">Cap. 5</span><a href="Aulas2027/Aula05.pdf">Modelos contínuos, extremos e misturas</a></span></div></div>
+<div class="semana revela"><header><b>Semana 8</b><span>03/05 a 07/05</span></header><div class="sessao aula" data-data="2027-05-04"><span class="dia">04/05<small>ter</small></span><span class="oque"><span class="capn">Cap. 6</span><a href="Aulas2027/Aula06.pdf">Distribuições conjuntas e condicionais</a></span></div><div class="sessao aula" data-data="2027-05-06"><span class="dia">06/05<small>qui</small></span><span class="oque"><span class="capn">Cap. 6</span><a href="Aulas2027/Aula06.pdf">Transformações, normal multivariada e cópulas</a></span></div></div>
+<div class="semana revela"><header><b>Semana 9</b><span>10/05 a 14/05</span></header><div class="sessao aula" data-data="2027-05-11"><span class="dia">11/05<small>ter</small></span><span class="oque"><span class="capn">Cap. 7</span><a href="Aulas2027/Aula07.pdf">A integral de Lebesgue e os teoremas de convergência</a></span></div><div class="sessao aula" data-data="2027-05-13"><span class="dia">13/05<small>qui</small></span><span class="oque"><span class="capn">Cap. 7</span><a href="Aulas2027/Aula07.pdf">Momentos e desigualdades</a></span></div></div>
+<div class="semana revela"><header><b>Semana 10</b><span>17/05 a 21/05</span></header><div class="sessao aula" data-data="2027-05-18"><span class="dia">18/05<small>ter</small></span><span class="oque"><span class="capn">Cap. 8</span><a href="Aulas2027/Aula08.pdf">Funções geradoras e processos de Galton–Watson</a></span></div><div class="sessao aula" data-data="2027-05-20"><span class="dia">20/05<small>qui</small></span><span class="oque"><span class="capn">Cap. 8</span><a href="Aulas2027/Aula08.pdf">Função característica, inversão e continuidade de Lévy</a></span></div></div>
+<div class="semana revela"><header><b>Semana 11</b><span>24/05 a 28/05</span></header><div class="sessao aula" data-data="2027-05-25"><span class="dia">25/05<small>ter</small></span><span class="oque"><span class="capn">Cap. 9</span><a href="Aulas2027/Aula09.pdf">Esperança condicional: definição de Kolmogorov e propriedades</a></span></div><div class="sessao feriado" data-data="2027-05-27"><span class="dia">27/05<small>qui</small></span><span class="oque">Feriado: Corpus Christi</span></div></div>
+<div class="semana revela"><header><b>Semana 12</b><span>31/05 a 04/06</span></header><div class="sessao aula" data-data="2027-06-01"><span class="dia">01/06<small>ter</small></span><span class="oque"><span class="capn">Cap. 9</span><a href="Aulas2027/Aula09.pdf">Variância condicional, previsão ótima e martingais</a></span></div><div class="sessao revisao" data-data="2027-06-03"><span class="dia">03/06<small>qui</small></span><span class="oque"><a href="Listas2027/Revisao2.pdf">Revisão 2: resolução de problemas (Caps. 5–9)</a></span></div></div>
+<div class="semana revela"><header><b>Semana 13</b><span>07/06 a 11/06</span></header><div class="sessao prova" data-data="2027-06-08"><span class="dia">08/06<small>ter</small></span><span class="oque">Prova 2 (Caps. 5–9)</span></div><div class="sessao aula" data-data="2027-06-10"><span class="dia">10/06<small>qui</small></span><span class="oque"><span class="capn">Cap. 10</span><a href="Aulas2027/Aula10.pdf">Os quatro modos de convergência e quem implica quem</a></span></div></div>
+<div class="semana revela"><header><b>Semana 14</b><span>14/06 a 18/06</span></header><div class="sessao aula" data-data="2027-06-15"><span class="dia">15/06<small>ter</small></span><span class="oque"><span class="capn">Cap. 10</span><a href="Aulas2027/Aula10.pdf">Leis fracas dos grandes números</a></span></div><div class="sessao aula" data-data="2027-06-17"><span class="dia">17/06<small>qui</small></span><span class="oque"><span class="capn">Cap. 10</span><a href="Aulas2027/Aula10.pdf">Leis fortes dos grandes números</a></span></div></div>
+<div class="semana revela"><header><b>Semana 15</b><span>21/06 a 25/06</span></header><div class="sessao aula" data-data="2027-06-22"><span class="dia">22/06<small>ter</small></span><span class="oque"><span class="capn">Cap. 10</span><a href="Aulas2027/Aula10.pdf">A lei dos grandes números trabalhando: risco empírico</a></span></div><div class="sessao feriado" data-data="2027-06-24"><span class="dia">24/06<small>qui</small></span><span class="oque">Feriado: São João</span></div></div>
+<div class="semana revela"><header><b>Semana 16</b><span>28/06 a 02/07</span></header><div class="sessao aula" data-data="2027-06-29"><span class="dia">29/06<small>ter</small></span><span class="oque"><span class="capn">Cap. 11</span><a href="Aulas2027/Aula11.pdf">Convergência em distribuição e o TCL de Lindeberg–Lévy</a></span></div><div class="sessao aula" data-data="2027-07-01"><span class="dia">01/07<small>qui</small></span><span class="oque"><span class="capn">Cap. 11</span><a href="Aulas2027/Aula11.pdf">Slutsky e o método delta: o TCL vira inferência</a></span></div></div>
+<div class="semana revela"><header><b>Semana 17</b><span>05/07 a 09/07</span></header><div class="sessao aula" data-data="2027-07-06"><span class="dia">06/07<small>ter</small></span><span class="oque"><span class="capn">Cap. 11</span><a href="Aulas2027/Aula11.pdf">TCL multivariado, Lindeberg–Feller e Berry–Esseen</a></span></div><div class="sessao revisao" data-data="2027-07-08"><span class="dia">08/07<small>qui</small></span><span class="oque"><a href="Listas2027/Revisao3.pdf">Revisão 3: resolução de problemas (Caps. 10–11)</a></span></div></div>
+<div class="semana revela"><header><b>Semana 18</b><span>12/07 a 16/07</span></header><div class="sessao prova" data-data="2027-07-13"><span class="dia">13/07<small>ter</small></span><span class="oque">Prova 3 (Caps. 10–11)</span></div><div class="sessao outro" data-data="2027-07-15"><span class="dia">15/07<small>qui</small></span><span class="oque">Resultado final e segunda chamada</span></div></div></div>
+</div>
+</section>
+<section class="secao" id="avaliacao">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">Avaliação</span>
+<h2>Três provas</h2>
+<p class="lead">Provas individuais e sem consulta, com demonstrações curtas, verdadeiro ou falso com contraexemplo e cálculos com modelos, no estilo das listas.</p></div>
+<div class="provas"><div class="prova-cartao revela"><span class="peso">30<small>%</small></span><h3>Prova 1</h3><span class="data">qui, 22/04</span><p>Caps. 0–4: demonstrações, contagem, espaços de probabilidade, condicionamento e variáveis aleatórias.</p><p>Antes dela: <a href="Listas2027/Revisao1.pdf">Lista de revisão 1</a></p><div class="barra-peso"><span style="width:75%"></span></div></div><div class="prova-cartao revela"><span class="peso">30<small>%</small></span><h3>Prova 2</h3><span class="data">ter, 08/06</span><p>Caps. 5–9: modelos, vetores aleatórios, esperança, funções geradoras e esperança condicional.</p><p>Antes dela: <a href="Listas2027/Revisao2.pdf">Lista de revisão 2</a></p><div class="barra-peso"><span style="width:75%"></span></div></div><div class="prova-cartao revela"><span class="peso">40<small>%</small></span><h3>Prova 3</h3><span class="data">ter, 13/07</span><p>Caps. 10–11: modos de convergência, leis dos grandes números e teorema central do limite.</p><p>Antes dela: <a href="Listas2027/Revisao3.pdf">Lista de revisão 3</a></p><div class="barra-peso"><span style="width:100%"></span></div></div></div>
+<div class="formula revela"><var>M</var> = 0,3 · <var>P</var><sub>1</sub> + 0,3 · <var>P</var><sub>2</sub> + 0,4 · <var>P</var><sub>3</sub></div>
+<ul class="notas revela">
+<li>Resposta sem justificativa não pontua. Seções e provas marcadas com † e a Parte V do livro não são cobradas.</li>
+<li>A segunda chamada é exclusiva para quem perder <b>uma</b> prova, com justificativa comprovável (atestado médico ou de trabalho), e cobre todo o conteúdo da disciplina.</li>
+<li>Não há escalonamento de notas. Os gabaritos não são publicados.</li>
+</ul>
+</div>
+</section>
+<section class="secao" id="bibliografia">
+<div class="envoltorio">
+<div class="revela"><span class="rotulo">Bibliografia</span>
+<h2>Para ler e reler</h2></div>
+<div class="biblio">
+<div class="revela">
+<div class="livro-base"><span class="lombada" aria-hidden="true"></span><div><b>Livro-texto</b><br>R. Ospina, <em>Probabilidade</em>. Notas do curso, PGECD/UFBA, 2027. Escrito em nível de mestrado e doutorado; o curso usa os Caps. 0 a 11 sem as partes †.<div class="acoes-livro"><a class="botao primario" href="livro/Probabilidade-Ospina.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar o PDF</a></div></div></div>
+<details class="conduta">
+<summary>Sobre honestidade acadêmica</summary>
+<p>Honestidade e confiança são importantes para todos nós. Todos os trabalhos, provas e testes devem ser fruto do trabalho individual do aluno, salvo quando o professor autorizar expressamente atividades em grupo.</p>
+<p>Plágio é apresentar como seu o trabalho de outra pessoa sem citar a fonte, e constitui falta acadêmica grave, mesmo quando feito por negligência. Em caso de dúvida sobre citação, uso de ideias de terceiros ou colaboração com colegas, procure o professor antes.</p>
+<p>Ao se dirigir a professores e colegas, faça-o com respeito. Você constrói seu conhecimento: trabalhe, pesquise, seja crítico, dedique-se e não desista.</p>
+</details>
+</div>
+<ul class="lista-ref revela">
+<li><b>B. R. James</b>, <em>Probabilidade: um curso em nível intermediário</em>, 3.ª ed., IMPA, 2004.</li>
+<li><b>M. N. Magalhães</b>, <em>Probabilidade e Variáveis Aleatórias</em>, 2.ª ed., Edusp, 2006.</li>
+<li><b>G. Grimmett e D. Stirzaker</b>, <em>Probability and Random Processes</em>, 4.ª ed., Oxford, 2020.</li>
+<li><b>J. K. Blitzstein e J. Hwang</b>, <em>Introduction to Probability</em>, 2.ª ed., CRC, 2019.</li>
+<li><b>R. Durrett</b>, <em>Probability: Theory and Examples</em>, 5.ª ed., Cambridge, 2019.<span class="etiqueta">aprofundamento</span></li>
+<li><b>P. Billingsley</b>, <em>Probability and Measure</em>, 3.ª ed., Wiley, 1995.<span class="etiqueta">aprofundamento</span></li>
+<li><b>D. Williams</b>, <em>Probability with Martingales</em>, Cambridge, 1991.<span class="etiqueta">aprofundamento</span></li>
+</ul>
+</div>
+</div>
+</section>
+<footer class="rodape">
+<div class="envoltorio">
+<span>© 2027 Raydonal Ospina Martínez · PGECD/UFBA</span>
+<span>Página gerada com R Markdown em 25/12/2026.</span>
+</div>
+</footer>
+<script src="pagina/pagina.js" defer></script>
+</body>
+</html>

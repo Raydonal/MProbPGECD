@@ -1,0 +1,5 @@
+# Ambiente Python do material (Python >= 3.11)
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+pandas>=2.2
